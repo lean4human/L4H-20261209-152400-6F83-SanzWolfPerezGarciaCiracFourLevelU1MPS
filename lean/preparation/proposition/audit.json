@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At D = 0 every matrix is the zero matrix, so the first premise excludes that dimension. D = 1 remains in the domain.",
+      "clause": "kraus-family",
+      "conclusion": "These premises restrict the families to which the noninjectivity assertion applies, with the other premises supplied by the subsequent clauses.",
+      "definitions": "The matrices are indexed by Fin D on both axes. Matrix star is conjugate transpose, and the unit matrix is the identity on the bond space.",
+      "dependencies": "The typing uses finite complex matrices, the finite sum, matrix multiplication and the matrix star operation from Mathlib.",
+      "hypotheses": "The first two premises impose componentwise nonvanishing and the sum of A_k A_k† equal to the bond-space identity in the stated order.",
+      "nonvacuity": "The archived bond-three witness has four nonzero matrices and the named kraus_normalized lemma supplies the displayed identity.",
+      "quantifiers": "Every natural bond dimension and every family of four complex square matrices are universally quantified. Each of the four labels must meet the nonzero condition.",
+      "scope_and_credit": "The authors describe the Kraus formulation in §II and record this normalization in Appendix A after (A2). Issue #23698 fixes the nonzero four-component formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The action at φ = 0 is the identity. A real spectrum supplies a real-parameter action and a circle action of period 2π requires periodicity of the exponentials.",
+      "clause": "one-site-action",
+      "conclusion": "The resulting four-by-four matrix provides the one-site action whose tensor powers appear in the symmetry premise.",
+      "definitions": "The diagonal entry at k is the exponential of iφλ_k. Unitary conjugation of the diagonal matrix multiplies it by W on the left and W† on the right.",
+      "dependencies": "Matrix.unitaryGroup, Unitary.conjStarAlgAut, Matrix.diagonal and Complex.exp supply the spectral formula in the frozen Lean file.",
+      "hypotheses": "The target also requires all four charges to be nonzero and some pair to be unequal. This permits repeated charges away from the scalar spectrum.",
+      "nonvacuity": "The fixed counterexample uses W = I and the allowed integer charges −1, 1, −2, 2, giving period 2π for every exponential.",
+      "quantifiers": "The target ranges over every unitary spectral basis W and every real charge function on Fin 4. The action is evaluated at any real φ.",
+      "scope_and_credit": "Example 11 on pp. 5–6 motivates the general Hermitian generator. Issue #23698 specifies the four-level reading and the permitted spectra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The premises exclude spectra containing zero and constant nonzero spectra. They admit degeneracies in a nonconstant spectrum.",
+      "clause": "charge-hypotheses",
+      "conclusion": "These premises restrict the universally quantified generator before the symmetry implication is applied.",
+      "definitions": "The generator eigenvalues are the entries of charges, a function Fin 4 → ℝ, in the diagonal spectral formula.",
+      "dependencies": "Both premises use real equality and finite label indices. The target uses the same charge function in the one-site action.",
+      "hypotheses": "Each individual eigenvalue is nonzero. A single unequal pair suffices for the nonconstant-spectrum condition.",
+      "nonvacuity": "The archived integer spectrum has four nonzero entries and, for example, the first two entries are unequal.",
+      "quantifiers": "The first premise quantifies over each label and the second asks for an existential pair of labels from the same four-element index type.",
+      "scope_and_credit": "The general-generator reading in issue #23698 makes these restrictions explicit. The paper motivates the nonzero-charge condition in Example 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula is also defined for N = 0 using the identity as the empty product. The symmetry quantifier restricts its use to 0 < N.",
+      "clause": "periodic-amplitudes",
+      "conclusion": "The coordinate function is the amplitude vector acted on by the physical tensor power on the left side of the symmetry condition.",
+      "definitions": "List.ofFn forms the matrices in site order. List.prod multiplies them in that order and Matrix.trace gives the complex periodic coordinate.",
+      "dependencies": "The amplitude uses the ordered list product and the trace of a finite complex matrix. The labels remain ordered inside the trace.",
+      "hypotheses": "The same Kraus family serves every site, which represents translation invariance. The trace imposes periodic boundary conditions.",
+      "nonvacuity": "The word type has physical words at every positive length. The vector can vanish and then the phase equality is satisfied at that length.",
+      "quantifiers": "For each fixed family and chain length, the coordinate formula applies to every word w : Fin N → Fin 4. The symmetry premise uses positive lengths.",
+      "scope_and_credit": "This is the periodic translation-invariant MPS trace formula in §II, p. 2, specialized to four physical labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the entries reduce to the original single-site entries. At N = 0 the product is empty and the symmetry premise has no requirement.",
+      "clause": "tensor-power",
+      "conclusion": "This product of matrix entries realizes the operator u(φ) raised to the N-fold tensor power in the symmetry equation.",
+      "definitions": "The matrix coefficient between the basis words v and w is the product over sites of u(v_i,w_i). Matrix.mulVec sums those coefficients against the input coordinates.",
+      "dependencies": "The representation uses a finite product of complex entries and matrix-vector multiplication over the finite word type.",
+      "hypotheses": "Each tensor factor is the same one-site matrix u(φ). The word-based indexing agrees with the basis used to define Ψ_N.",
+      "nonvacuity": "For positive N the physical basis has 4^N words. At φ = 0 the tensor-power entries give the identity action on this basis.",
+      "quantifiers": "For each N the tensor-power matrix has a row for each output word v and a column for each input word w.",
+      "scope_and_credit": "This is the coordinate realization of the tensor-power action in the authors’ equation (1) on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero amplitude vector satisfies the equality for any θ. Positive lengths include N = 1 and the quantifiers allow the phase to vary with N.",
+      "clause": "symmetry-up-to-phase",
+      "conclusion": "The equality expresses local physical symmetry up to phase at each required input pair (φ,N).",
+      "definitions": "The left side is the tensor-power matrix applied to the periodic amplitude vector. The right side multiplies each coordinate by a single scalar exp(iθ).",
+      "dependencies": "This predicate uses the frozen amplitude, oneSite and tensorPower definitions, multiplication by the exponential scalar, and equality of functions on words.",
+      "hypotheses": "IsSymmetric is a premise of the obstruction and uses the specified family, unitary basis and charges at every real angle and every positive chain length.",
+      "nonvacuity": "The fixed declaration uses θ = 0 for every angle and positive length for its witness, which supplies the full symmetry premise.",
+      "quantifiers": "The phase angle is existential inside both universal binders for φ and N, after the positivity guard on N. It is shared across all word coordinates.",
+      "scope_and_credit": "Equation (1) on p. 1 gives the up-to-phase symmetry of a finite chain. The archived formulation requires that equality for each positive length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the unique empty word gives tr(X) because the ordered product is the identity, as specified in the README.",
+      "clause": "boundary-trace-map",
+      "conclusion": "This function is the boundary-to-state map Γ_n to which Function.Injective is applied.",
+      "definitions": "The matrix X multiplies the ordered site product from the left and the trace returns its coordinate. The input is the full complex matrix space.",
+      "dependencies": "The formula uses List.ofFn, the matrix product and its trace, with the same index and multiplication order as the periodic amplitude.",
+      "hypotheses": "The map is defined for the given four-matrix family at a candidate natural block length. Its construction does not use the charges or basis W.",
+      "nonvacuity": "At n = 2 there are sixteen word coordinates. The upstream witness establishes injectivity of this map on the nine-dimensional bond-three matrix space.",
+      "quantifiers": "For any candidate block length n the function has every complex D-by-D matrix X as input and has one output coordinate for each length-n word.",
+      "scope_and_credit": "Property 2 in §II, p. 2, defines injectivity via this boundary trace map. The frozen definition uses its coordinate expression on a finite word basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero is admitted by the frozen definition. For D ≥ 2 its trace map has a nonzero kernel. For D = 1 a nonzero scalar A_k already gives an injective length-one map.",
+      "clause": "injective-at-some-block",
+      "conclusion": "The target denies the existence of an injective block map for each family that meets the hypotheses.",
+      "definitions": "FourLevelU1MPS.isInjective packages existence of a natural block length with injectivity of the boundary trace map.",
+      "dependencies": "Function.Injective is applied to the trace-coordinate function and uses ordinary equality on complex matrices and on word functions.",
+      "hypotheses": "Injectivity is a property of A and its bond dimension. All output word coordinates are compared for each pair of input matrices.",
+      "nonvacuity": "Block length two is the explicit witness in the upstream proof, so the counterexample also uses a positive length in the sense of Property 2.",
+      "quantifiers": "The block length is existential in ℕ. For that one length Function.Injective requires any X and Y with equal word-coordinate functions to be equal.",
+      "scope_and_credit": "The authors state the existential length in Property 2, p. 2. The natural-length convention and the empty product are explicit in the frozen README.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The physical dimension is exactly four throughout. Theorem 10 uses irreducible SU(2) symmetry and Proposition 12 uses two physical levels.",
+      "clause": "noninjectivity-obstruction",
+      "conclusion": "The frozen polarity is universal noninjectivity. A single admissible family with an injective block map proves its negation.",
+      "definitions": "The antecedents and IsSymmetric specify the admitted families. IsInjective is injectivity of the boundary trace map at some block length.",
+      "dependencies": "The conclusion refers to the frozen boundary-map predicate, and the direction of the citation is fixed by result : ¬ claim.",
+      "hypotheses": "The assertion combines four nonzero matrices, their Kraus normalization, nonzero nonconstant real charges, a unitary W and up-to-phase symmetry.",
+      "nonvacuity": "The upstream result applies the proposed claim to the normalized bond-three witness and contradicts its length-two injectivity.",
+      "quantifiers": "The outer universals range over D, A, W and charges. For each choice meeting the antecedents the right-hand side denies the existential block length.",
+      "scope_and_credit": "Sanz, Wolf, Pérez-García and Cirac pose the question in §IV, p. 6. The scoped reading and the later formal refutation are credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "10047950fbfcd5bf4c696d0aa935385be3311c3ab2db4a23ac8511a90fc0ad76",
+  "repository": "lean4human/L4H-20261209-152400-6F83-SanzWolfPerezGarciaCiracFourLevelU1MPS",
+  "reviewer_operation": "site-review-wfK1K-DBYc3Cn6av_G1wvKmMJ9Xeu47DNe247xq8q4E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper’s p. 6 question follows Example 11, which permits a Hermitian generator with nonzero eigenvalues, and precedes Proposition 12 for two levels. Equation (1), the periodic trace formula and Property 2 give the source definitions, while Appendix A after (A2) records the Kraus normalization. The frozen README and issue #23698 specify the four-level general-generator reading, including the quantification over real angles and positive chain lengths and the nonconstant charges. The nine matched pairs cover all assumptions, the word and boundary maps, the up-to-phase convention, and the noninjectivity conclusion. The standard spin-spectrum argument on p. 5 and the separate §II span-length conjecture have their own source coordinates. TrureTuring’s fixed result establishes the negation of the scoped obstruction with integer charges and an injective positive block length.",
+  "source_digest": "9e210ded12dd5c9ccb0d50286ed5c49e570732b9a08debacc87da107cdb9b1af",
+  "target_id": "proposition"
+}
