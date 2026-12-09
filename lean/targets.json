@@ -24,6 +24,30 @@
           "value": "这道题检验具有非零且不全相同的荷的局部对称性，是否已足以排除四物理能级情形的单射性。论文的命题 12 与例 11 留下了这一维数。"
         }
       },
+      "review": {
+        "boundary_cases": "D = 0 is excluded by component nonvanishing. Symmetry uses N > 0 and permits vanishing amplitude vectors. Injectivity admits n = 0 with an empty product, and the cited witness uses n = 2. Real charges give a real-parameter action and the cited integer charges yield a 2π-periodic action.",
+        "correspondence": {
+          "conclusion": "Every admitted family is asserted to lack an injective boundary trace map at every natural block length. The registered disproof applies to the negation of this universal claim.",
+          "correspondence": "The matched clauses cover the family, spectral action and charges, word amplitudes, tensor power, phase equality, boundary trace map, existential injectivity, and final implication. Fragments are verbatim in the frozen Target.lean.",
+          "definitions": "The periodic word trace and Γ_n follow §II p. 2 and Property 2. Equation (1) gives tensor-power symmetry up to a scalar phase. The Hermitian generator is represented by its spectral data as in the setting of Example 11.",
+          "hypotheses": "The frozen statement requires four nonzero complex matrices with Kraus normalization, a unitary spectral basis, four nonzero real eigenvalues with an unequal pair, and symmetry of the periodic amplitude at every real angle and positive length.",
+          "reviewer": "site-review-wfK1K-DBYc3Cn6av_G1wvKmMJ9Xeu47DNe247xq8q4E",
+          "scope": "The paper explicitly distinguishes the usual spin spectrum after equation (13) and the general-generator setting of Example 11. The README fixes the latter reading at four levels, as recorded by issue #23698. The uniform span-length conjecture in §II is independent.",
+          "source_statement": "The paragraph between Example 11 and Proposition 12 on §IV p. 6 explicitly leaves spin 3/2 open. The frozen README states its four-level, general-generator interpretation as a universal obstruction."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own amplitude, spectral action, tensor power and predicates. The separate disproof citation uses the upstream result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "The bond and block lengths are natural numbers. Physical labels are Fin 4, matrices have complex entries, the charge and phase parameters are real, and the basis change is a complex four-dimensional unitary.",
+        "evidence": {
+          "audit_sha256": "8c4d4dc9343fd1fe94c057c13fcd837a0d0f6502b81b8373ea6978c84ecfb50a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "10047950fbfcd5bf4c696d0aa935385be3311c3ab2db4a23ac8511a90fc0ad76"
+        },
+        "nonvacuity": "The fixed TrureTuring declaration uses D = 3, W = I, integer charges −1, 1, −2, 2, and verifies all hypotheses for four normalized nonzero matrices. The two-site boundary map is injective.",
+        "preparer": "site-publication-5bf658a2fcdbc57c2a889c1784b69abac1912ff2",
+        "reviewer": "site-review-wfK1K-DBYc3Cn6av_G1wvKmMJ9Xeu47DNe247xq8q4E",
+        "source_sha256": "9e210ded12dd5c9ccb0d50286ed5c49e570732b9a08debacc87da107cdb9b1af",
+        "target_digest": "320a0316019fd8cf69e146a656d23f342a60e7699d959798203908c87a69cdc1"
+      },
       "source": {
         "authors": [
           "M. Sanz",
@@ -37,7 +61,7 @@
         "revision": "5bf658a2fcdbc57c2a889c1784b69abac1912ff2",
         "sha256": "9e210ded12dd5c9ccb0d50286ed5c49e570732b9a08debacc87da107cdb9b1af"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "320a0316019fd8cf69e146a656d23f342a60e7699d959798203908c87a69cdc1"
     }
   }

@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $D\\in\\mathbb N$ be the bond dimension, and let $A_0,\\ldots,A_3\\in M_D(\\mathbb C)$ be nonzero matrices with $\\sum_{k=0}^3 A_kA_k^\\dagger=I_D$.",
+      "id": "kraus-family",
+      "lean_fragment": "∀ (D : ℕ) (A : Fin 4 → Matrix (Fin D) (Fin D) ℂ)\n    (W : Matrix.unitaryGroup (Fin 4) ℂ) (charges : Fin 4 → ℝ),\n    (∀ k, A k ≠ 0) → (∑ k, A k * star (A k)) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $W$ be a unitary $4\\times4$ matrix. The four generator eigenvalues $\\lambda_0,\\ldots,\\lambda_3$ are real and nonzero, and at least two are unequal. At angle $\\varphi\\in\\mathbb R$ set\n$$\nu(\\varphi)=W\\operatorname{diag}\\!\\left(e^{i\\varphi\\lambda_0},\\ldots,e^{i\\varphi\\lambda_3}\\right)W^\\dagger .\n$$",
+      "id": "one-site-action",
+      "lean_fragment": "noncomputable def FourLevelU1MPS.oneSite\n    (W : Matrix.unitaryGroup (Fin 4) ℂ) (charges : Fin 4 → ℝ) (φ : ℝ) :\n    Matrix (Fin 4) (Fin 4) ℂ :=\n  Unitary.conjStarAlgAut ℂ (Matrix (Fin 4) (Fin 4) ℂ) W\n    (Matrix.diagonal (fun k => Complex.exp (φ * charges k * Complex.I)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The four generator eigenvalues $\\lambda_0,\\ldots,\\lambda_3$ are real and nonzero, and at least two are unequal.",
+      "id": "charge-hypotheses",
+      "lean_fragment": "(∀ k, charges k ≠ 0) → (∃ k l, charges k ≠ charges l) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each positive chain length $N$, the periodic amplitude vector has coordinates $\\Psi_N(w)=\\operatorname{tr}(A_{w_0}\\cdots A_{w_{N-1}})$ for words $w\\in\\{0,1,2,3\\}^{N}$.",
+      "id": "periodic-amplitudes",
+      "lean_fragment": "noncomputable def FourLevelU1MPS.amplitude {D : ℕ}\n    (A : Fin 4 → Matrix (Fin D) (Fin D) ℂ) (N : ℕ) (w : Fin N → Fin 4) : ℂ :=\n  (List.ofFn (fun i => A (w i))).prod.trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "u(\\varphi)^{\\otimes N}\\Psi_N=e^{i\\theta}\\Psi_N .",
+      "id": "tensor-power",
+      "lean_fragment": "noncomputable def FourLevelU1MPS.tensorPower (u : Matrix (Fin 4) (Fin 4) ℂ) (N : ℕ) :\n    Matrix (Fin N → Fin 4) (Fin N → Fin 4) ℂ :=\n  fun v w => ∏ i, u (v i) (w i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that for every real $\\varphi$ and every positive $N$, there is a real phase angle $\\theta$ such that\n$$\nu(\\varphi)^{\\otimes N}\\Psi_N=e^{i\\theta}\\Psi_N .\n$$\nThis is an equality of amplitude vectors, including when a vector vanishes. The phase angle may depend on $\\varphi$ and $N$.",
+      "id": "symmetry-up-to-phase",
+      "lean_fragment": "∀ (φ : ℝ) (N : ℕ), 0 < N → ∃ θ : ℝ,\n    (FourLevelU1MPS.tensorPower (FourLevelU1MPS.oneSite W charges φ) N).mulVec\n        (FourLevelU1MPS.amplitude A N) =\n      fun w => Complex.exp (θ * Complex.I) * FourLevelU1MPS.amplitude A N w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a natural block length $n$, the boundary-to-state map has the following amplitudes on words $w\\in\\{0,1,2,3\\}^n$.\n$$\n\\Gamma_n(X)(w)=\\operatorname{tr}\\!\\left(XA_{w_0}\\cdots A_{w_{n-1}}\\right),\n\\qquad X\\in M_D(\\mathbb C).\n$$",
+      "id": "boundary-trace-map",
+      "lean_fragment": "fun X : Matrix (Fin D) (Fin D) ℂ =>\n    fun w : Fin n → Fin 4 => (X * (List.ofFn (fun i => A (w i))).prod).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The family is injective if $\\Gamma_n$ is injective for some $n\\in\\mathbb N$, with the empty product interpreted as $I_D$.",
+      "id": "injective-at-some-block",
+      "lean_fragment": "∃ n, Function.Injective (fun X : Matrix (Fin D) (Fin D) ℂ =>\n    fun w : Fin n → Fin 4 => (X * (List.ofFn (fun i => A (w i))).prod).trace)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asserts that every family under the stated assumptions fails this condition.",
+      "id": "noninjectivity-obstruction",
+      "lean_fragment": "FourLevelU1MPS.isSymmetric A W charges → ¬ FourLevelU1MPS.isInjective A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5bf658a2fcdbc57c2a889c1784b69abac1912ff2",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies all four local matrices, the one-site generator, symmetry up to phase at every positive length, and the boundary trace map. It asks whether every such family is noninjective. The fixed TrureTuring counterexample is a normalized bond-three family with an injective two-site map.",
+      "credit": "Sanz, Wolf, Pérez-García and Cirac pose the question in §IV of arXiv:0901.2223v1. TrureTuring issue #23698 specifies the general-generator reading and its fixed FourLevelU1SymmetricInjectiveMPS.result declaration provides the formal refutation.",
+      "motivation": "Sanz, Wolf, Pérez-García and Cirac ask about the four physical levels between the two-level obstruction and the injective examples starting at six levels. The frozen question asks whether the four-level obstruction survives for the general generators of Example 11.",
+      "statement": "In §IV, Sanz, Wolf, Pérez-García and Cirac ask whether the noninjectivity obstruction persists for spin $3/2$. In the four-level interpretation following the general-generator setting of Example 11, must every family satisfying the assumptions below be noninjective?\n\nFor a natural block length $n$, the boundary-to-state map has the following amplitudes on words $w\\in\\{0,1,2,3\\}^n$.\n$$\n\\Gamma_n(X)(w)=\\operatorname{tr}\\!\\left(XA_{w_0}\\cdots A_{w_{n-1}}\\right),\n\\qquad X\\in M_D(\\mathbb C).\n$$\nThe family is injective if $\\Gamma_n$ is injective for some $n\\in\\mathbb N$, with the empty product interpreted as $I_D$. The Lean target asserts that every family under the stated assumptions fails this condition.",
+      "title": "Sanz–Wolf–Pérez-García–Cirac’s four-level U(1) matrix-product state problem"
+    },
+    "zh": {
+      "contribution": "冻结命题给出四个局部矩阵、单站点生成元、各正链长的相位对称性以及边界迹映射，断言每个满足假设的矩阵族均非单射。TrureTuring 的反例使用归一化的键维数三矩阵族，其两站点边界迹映射为单射。",
+      "credit": "M. Sanz、M. M. Wolf、D. Pérez-García 和 J. I. Cirac 在 arXiv:0901.2223v1 第 IV 节提出四能级问题。TrureTuring 的 #23698 固定了一般生成元解读，固定提交中的 FourLevelU1SymmetricInjectiveMPS.result 给出形式化否证。",
+      "motivation": "论文的两能级障碍与从六能级起的单射例子之间留下了四能级情形。冻结题沿用例 11 的一般生成元设定，问局部对称性是否足以排除四能级矩阵积态的单射性。",
+      "statement": "Sanz、Wolf、Pérez-García 与 Cirac 在第 IV 节提出，自旋 $3/2$ 情形是否也有非单射性障碍？沿用例 11 的一般生成元约定，在四物理能级的情形，满足下列假设的每个矩阵乘积态族是否都必然非单射？\n\n对自然数块长 $n$，由各个字 $w\\in\\{0,1,2,3\\}^n$ 上的振幅定义边界到态的映射\n$$\n\\Gamma_n(X)(w)=\\operatorname{tr}\\!\\left(XA_{w_0}\\cdots A_{w_{n-1}}\\right),\n\\qquad X\\in M_D(\\mathbb C).\n$$\n若存在 $n\\in\\mathbb N$ 使 $\\Gamma_n$ 为单射，则称该矩阵族为单射，空积解释为 $I_D$。Lean 目标断言，满足所列假设的每个矩阵族都不具有这一单射性。",
+      "title": "Sanz–Wolf–Pérez-García–Cirac 的四能级 U(1) 矩阵乘积态单射性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-152400-6F83-SanzWolfPerezGarciaCiracFourLevelU1MPS",
+  "review_scope": {
+    "boundary_cases": "D = 0 is excluded by component nonvanishing. Symmetry uses N > 0 and permits vanishing amplitude vectors. Injectivity admits n = 0 with an empty product, and the cited witness uses n = 2. Real charges give a real-parameter action and the cited integer charges yield a 2π-periodic action.",
+    "correspondence": {
+      "conclusion": "Every admitted family is asserted to lack an injective boundary trace map at every natural block length. The registered disproof applies to the negation of this universal claim.",
+      "correspondence": "The matched clauses cover the family, spectral action and charges, word amplitudes, tensor power, phase equality, boundary trace map, existential injectivity, and final implication. Fragments are verbatim in the frozen Target.lean.",
+      "definitions": "The periodic word trace and Γ_n follow §II p. 2 and Property 2. Equation (1) gives tensor-power symmetry up to a scalar phase. The Hermitian generator is represented by its spectral data as in the setting of Example 11.",
+      "hypotheses": "The frozen statement requires four nonzero complex matrices with Kraus normalization, a unitary spectral basis, four nonzero real eigenvalues with an unequal pair, and symmetry of the periodic amplitude at every real angle and positive length.",
+      "reviewer": "site-review-wfK1K-DBYc3Cn6av_G1wvKmMJ9Xeu47DNe247xq8q4E",
+      "scope": "The paper explicitly distinguishes the usual spin spectrum after equation (13) and the general-generator setting of Example 11. The README fixes the latter reading at four levels, as recorded by issue #23698. The uniform span-length conjecture in §II is independent.",
+      "source_statement": "The paragraph between Example 11 and Proposition 12 on §IV p. 6 explicitly leaves spin 3/2 open. The frozen README states its four-level, general-generator interpretation as a universal obstruction."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own amplitude, spectral action, tensor power and predicates. The separate disproof citation uses the upstream result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "domains": "The bond and block lengths are natural numbers. Physical labels are Fin 4, matrices have complex entries, the charge and phase parameters are real, and the basis change is a complex four-dimensional unitary.",
+    "nonvacuity": "The fixed TrureTuring declaration uses D = 3, W = I, integer charges −1, 1, −2, 2, and verifies all hypotheses for four normalized nonzero matrices. The two-site boundary map is injective.",
+    "preparer": "site-publication-5bf658a2fcdbc57c2a889c1784b69abac1912ff2",
+    "reviewer": "site-review-wfK1K-DBYc3Cn6av_G1wvKmMJ9Xeu47DNe247xq8q4E",
+    "source_sha256": "9e210ded12dd5c9ccb0d50286ed5c49e570732b9a08debacc87da107cdb9b1af",
+    "target_digest": "320a0316019fd8cf69e146a656d23f342a60e7699d959798203908c87a69cdc1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "M. Sanz",
+      "M. M. Wolf",
+      "D. Pérez-García",
+      "J. I. Cirac"
+    ],
+    "locator": "arXiv:0901.2223v1, §IV, printed and PDF p. 6, paragraph between Example 11 and Proposition 12, ending “The case of spin 3/2 remains an open question.” arXiv source Symmetries191208.tex, lines 748–751.",
+    "path": "README.md",
+    "prior_credit": "Sanz, Wolf, Pérez-García and Cirac pose the four-level question in §IV. Their Theorem 10 gives the even-dimensional obstruction for irreducible SU(2) symmetry. Example 11 supplies injective families for general generators at physical dimension D²−D with D ≥ 3, and Proposition 12 treats physical dimension two. TrureTuring issue #23698 records the four-level, general-generator interpretation. The fixed Lean declaration refutes its proposed obstruction using an injective family at bond dimension three with integer charges −1, 1, −2, 2.",
+    "revision": "5bf658a2fcdbc57c2a889c1784b69abac1912ff2",
+    "sha256": "9e210ded12dd5c9ccb0d50286ed5c49e570732b9a08debacc87da107cdb9b1af"
+  },
+  "source_digest": "9e210ded12dd5c9ccb0d50286ed5c49e570732b9a08debacc87da107cdb9b1af",
+  "sources": {
+    "README.md": {
+      "sha256": "9e210ded12dd5c9ccb0d50286ed5c49e570732b9a08debacc87da107cdb9b1af"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\n\n/-- One period of a translation-invariant matrix-product family. -/\nnoncomputable def FourLevelU1MPS.amplitude {D : ℕ}\n    (A : Fin 4 → Matrix (Fin D) (Fin D) ℂ) (N : ℕ) (w : Fin N → Fin 4) : ℂ :=\n  (List.ofFn (fun i => A (w i))).prod.trace\n\n/-- The one-site transformation in the unitary eigenbasis of the generator. -/\nnoncomputable def FourLevelU1MPS.oneSite\n    (W : Matrix.unitaryGroup (Fin 4) ℂ) (charges : Fin 4 → ℝ) (φ : ℝ) :\n    Matrix (Fin 4) (Fin 4) ℂ :=\n  Unitary.conjStarAlgAut ℂ (Matrix (Fin 4) (Fin 4) ℂ) W\n    (Matrix.diagonal (fun k => Complex.exp (φ * charges k * Complex.I)))\n\n/-- The matrix of the tensor power of a one-site transformation. -/\nnoncomputable def FourLevelU1MPS.tensorPower (u : Matrix (Fin 4) (Fin 4) ℂ) (N : ℕ) :\n    Matrix (Fin N → Fin 4) (Fin N → Fin 4) ℂ :=\n  fun v w => ∏ i, u (v i) (w i)\n\n/-- Symmetry of every positive-length amplitude vector up to a phase. -/\ndef FourLevelU1MPS.isSymmetric {D : ℕ} (A : Fin 4 → Matrix (Fin D) (Fin D) ℂ)\n    (W : Matrix.unitaryGroup (Fin 4) ℂ) (charges : Fin 4 → ℝ) : Prop :=\n  ∀ (φ : ℝ) (N : ℕ), 0 < N → ∃ θ : ℝ,\n    (FourLevelU1MPS.tensorPower (FourLevelU1MPS.oneSite W charges φ) N).mulVec\n        (FourLevelU1MPS.amplitude A N) =\n      fun w => Complex.exp (θ * Complex.I) * FourLevelU1MPS.amplitude A N w\n\n/-- Injectivity of the boundary-to-state trace map at some block length. -/\ndef FourLevelU1MPS.isInjective {D : ℕ} (A : Fin 4 → Matrix (Fin D) (Fin D) ℂ) : Prop :=\n  ∃ n, Function.Injective (fun X : Matrix (Fin D) (Fin D) ℂ =>\n    fun w : Fin n → Fin 4 => (X * (List.ofFn (fun i => A (w i))).prod).trace)\n\n/-- The proposed obstruction in the general-generator reading of the four-level question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (D : ℕ) (A : Fin 4 → Matrix (Fin D) (Fin D) ℂ)\n    (W : Matrix.unitaryGroup (Fin 4) ℂ) (charges : Fin 4 → ℝ),\n    (∀ k, A k ≠ 0) → (∑ k, A k * star (A k)) = 1 →\n    (∀ k, charges k ≠ 0) → (∃ k l, charges k ≠ charges l) →\n    FourLevelU1MPS.isSymmetric A W charges → ¬ FourLevelU1MPS.isInjective A\n",
+    "state": "preparing",
+    "target_digest": "320a0316019fd8cf69e146a656d23f342a60e7699d959798203908c87a69cdc1"
+  },
+  "target_id": "proposition"
+}
