@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-152400-6F83-SanzWolfPerezGarciaCiracFourLevelU1MPS",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In §IV, Sanz, Wolf, Pérez-García and Cirac ask whether the noninjectivity obstruction persists for spin $3/2$. In the four-level interpretation following the general-generator setting of Example 11, must every family satisfying the assumptions below be noninjective?\n\nFor a natural block length $n$, the boundary-to-state map has the following amplitudes on words $w\\in\\{0,1,2,3\\}^n$.\n$$\n\\Gamma_n(X)(w)=\\operatorname{tr}\\!\\left(XA_{w_0}\\cdots A_{w_{n-1}}\\right),\n\\qquad X\\in M_D(\\mathbb C).\n$$\nThe family is injective if $\\Gamma_n$ is injective for some $n\\in\\mathbb N$, with the empty product interpreted as $I_D$. The Lean target asserts that every family under the stated assumptions fails this condition.",
+          "title": "Sanz–Wolf–Pérez-García–Cirac’s four-level U(1) matrix-product state problem",
+          "value": "This determines whether local symmetry with nonzero, nonconstant generator charges alone obstructs injectivity at four physical levels, the dimension left open between Proposition 12 and Example 11."
+        },
+        "zh": {
+          "statement": "Sanz、Wolf、Pérez-García 与 Cirac 在第 IV 节提出，自旋 $3/2$ 情形是否也有非单射性障碍？沿用例 11 的一般生成元约定，在四物理能级的情形，满足下列假设的每个矩阵乘积态族是否都必然非单射？\n\n对自然数块长 $n$，由各个字 $w\\in\\{0,1,2,3\\}^n$ 上的振幅定义边界到态的映射\n$$\n\\Gamma_n(X)(w)=\\operatorname{tr}\\!\\left(XA_{w_0}\\cdots A_{w_{n-1}}\\right),\n\\qquad X\\in M_D(\\mathbb C).\n$$\n若存在 $n\\in\\mathbb N$ 使 $\\Gamma_n$ 为单射，则称该矩阵族为单射，空积解释为 $I_D$。Lean 目标断言，满足所列假设的每个矩阵族都不具有这一单射性。",
+          "title": "Sanz–Wolf–Pérez-García–Cirac 的四能级 U(1) 矩阵乘积态单射性问题",
+          "value": "这道题检验具有非零且不全相同的荷的局部对称性，是否已足以排除四物理能级情形的单射性。论文的命题 12 与例 11 留下了这一维数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "M. Sanz",
+          "M. M. Wolf",
+          "D. Pérez-García",
+          "J. I. Cirac"
+        ],
+        "locator": "arXiv:0901.2223v1, §IV, printed and PDF p. 6, paragraph between Example 11 and Proposition 12, ending “The case of spin 3/2 remains an open question.” arXiv source Symmetries191208.tex, lines 748–751.",
+        "path": "README.md",
+        "prior_credit": "Sanz, Wolf, Pérez-García and Cirac pose the four-level question in §IV. Their Theorem 10 gives the even-dimensional obstruction for irreducible SU(2) symmetry. Example 11 supplies injective families for general generators at physical dimension D²−D with D ≥ 3, and Proposition 12 treats physical dimension two. TrureTuring issue #23698 records the four-level, general-generator interpretation. The fixed Lean declaration refutes its proposed obstruction using an injective family at bond dimension three with integer charges −1, 1, −2, 2.",
+        "revision": "5bf658a2fcdbc57c2a889c1784b69abac1912ff2",
+        "sha256": "9e210ded12dd5c9ccb0d50286ed5c49e570732b9a08debacc87da107cdb9b1af"
+      },
+      "state": "preparing",
+      "target_digest": "320a0316019fd8cf69e146a656d23f342a60e7699d959798203908c87a69cdc1"
+    }
+  }
 }
